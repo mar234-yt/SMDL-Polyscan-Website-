@@ -160,7 +160,7 @@
           site will then arrive as an email in that inbox.
        Until a key is set, the form falls back to opening the visitor's
        mail app with the request pre-filled, so nothing is ever lost. */
-    var WEB3FORMS_KEY = ''; /* <-- paste the access key here */
+    var WEB3FORMS_KEY = '9930175e-03d7-4f5e-a870-5ff87d0f319f'; /* <-- paste the access key here */
     var FORM_INBOX = 'info@polyscan.bg';
 
     document.querySelectorAll('form[data-form]').forEach(function (form) {
