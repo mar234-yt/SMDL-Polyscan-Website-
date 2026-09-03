@@ -160,7 +160,7 @@
           site will then arrive as an email in that inbox.
        Until a key is set, the form falls back to opening the visitor's
        mail app with the request pre-filled, so nothing is ever lost. */
-    var WEB3FORMS_KEY = '9930175e-03d7-4f5e-a870-5ff87d0f319f'; /* <-- paste the access key here */
+    var WEB3FORMS_KEY = ''; /* <-- paste the access key here */
     var FORM_INBOX = 'info@polyscan.bg';
 
     document.querySelectorAll('form[data-form]').forEach(function (form) {
@@ -218,7 +218,7 @@
                 window.location.href = 'mailto:' + FORM_INBOX +
                     '?subject=' + encodeURIComponent(subject) +
                     '&body=' + encodeURIComponent(body);
-                setStatus('ok', 'Отворихме вашата пощенска програма с готово писмо — просто натиснете „Изпрати“. Ако нищо не се отвори, пишете ни директно на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a> или се обадете на <a href="tel:029268188">02 9268 188</a>.');
+                setStatus('ok', 'Отворихме вашата пощенска програма с готово писмо — просто натиснете „Изпрати“. Ако нищо не се отвори, пишете ни директно на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a> или се обадете на <a href="tel:024517680">02 4517 680</a>.');
                 return;
             }
 
@@ -261,7 +261,7 @@
             }).catch(function () {
                 btn.disabled = false;
                 btn.innerHTML = original;
-                setStatus('err', 'Заявката не можа да бъде изпратена. Моля, обадете ни се на <a href="tel:029268188">02 9268 188</a> или пишете на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a>.');
+                setStatus('err', 'Заявката не можа да бъде изпратена. Моля, обадете ни се на <a href="tel:024517680">02 4517 680</a> или пишете на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a>.');
             });
         });
     });
@@ -368,7 +368,7 @@
     }
     var heroEl = document.querySelector('.hero');
     if (heroEl) {
-        addBlob(heroEl, 'blob-a', 'width:430px;height:430px;right:-70px;top:6%;background:radial-gradient(circle, rgba(194,160,92,.17), transparent 70%);');
+        addBlob(heroEl, 'blob-a', 'width:430px;height:430px;right:-70px;top:6%;background:radial-gradient(circle, rgba(140,160,182,.22), transparent 70%);');
         addBlob(heroEl, 'blob-b', 'width:540px;height:540px;left:-150px;bottom:-12%;background:radial-gradient(circle, rgba(96,116,224,.2), transparent 70%);');
     }
 

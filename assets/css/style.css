@@ -1,5 +1,5 @@
 /* ============================================================
-   ПОЛИСКАН — Център по ядрена диагностика
+   ПОЛИСКАН — Център по нуклеарна диагностика
    Design system
    ============================================================ */
 
@@ -9,9 +9,9 @@
     --navy-soft: #232d5e;
     --ink: #1e2547;
     --muted: #5a6284;
-    --gold: #c2a05c;
-    --gold-dark: #a98842;
-    --gold-soft: #f6efe1;
+    --gold: #8ca0b6;
+    --gold-dark: #5f7089;
+    --gold-soft: #eef1f6;
     --ice: #eef3f9;
     --ice-2: #e3edf7;
     --line: #e2e8f2;
@@ -54,7 +54,7 @@ h1, h2, h3 { font-weight: 300; line-height: 1.14; letter-spacing: -0.01em; }
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-dark);
     margin-bottom: 22px;
 }
 .kicker::before {
@@ -101,7 +101,7 @@ h1, h2, h3 { font-weight: 300; line-height: 1.14; letter-spacing: -0.01em; }
 .btn-navy:hover { background: var(--navy-deep); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(21,31,75,.28); }
 
 .btn-gold { background: var(--gold); color: var(--navy-deep); }
-.btn-gold:hover { background: var(--gold-dark); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(169,136,66,.35); }
+.btn-gold:hover { background: var(--gold-dark); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(95,112,137,.35); }
 
 .btn-ghost {
     background: transparent;
@@ -370,7 +370,7 @@ h1, h2, h3 { font-weight: 300; line-height: 1.14; letter-spacing: -0.01em; }
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, rgba(14,21,52,.92) 0%, rgba(14,21,52,.72) 42%, rgba(14,21,52,.48) 78%, rgba(14,21,52,.6) 100%);
+    background: linear-gradient(100deg, rgba(14,21,52,.84) 0%, rgba(14,21,52,.58) 42%, rgba(14,21,52,.34) 78%, rgba(14,21,52,.46) 100%);
 }
 .hero .container { position: relative; z-index: 2; padding-top: 130px; padding-bottom: 170px; }
 
@@ -570,7 +570,7 @@ h1, h2, h3 { font-weight: 300; line-height: 1.14; letter-spacing: -0.01em; }
     width: 22px; height: 22px;
     margin-top: 2px;
     border-radius: 50%;
-    background: var(--gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a98842' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center no-repeat;
+    background: var(--gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235f7089' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center no-repeat;
 }
 
 /* ---------- Stats ---------- */
@@ -709,7 +709,7 @@ h1, h2, h3 { font-weight: 300; line-height: 1.14; letter-spacing: -0.01em; }
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 85% 20%, rgba(194,160,92,.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(140,160,182,.22) 0%, transparent 45%),
         radial-gradient(circle at 10% 90%, rgba(255,255,255,.06) 0%, transparent 40%);
 }
 .cta-band > * { position: relative; }
@@ -964,7 +964,7 @@ h1, h2, h3 { font-weight: 300; line-height: 1.14; letter-spacing: -0.01em; }
 .notice.gold { background: var(--gold-soft); }
 .notice.gold .n-ico { background: var(--gold); color: var(--navy-deep); }
 .notice.gold h4 { color: var(--gold-dark); }
-.notice.gold p { color: #6b5b34; }
+.notice.gold p { color: #4c5a70; }
 .notice.ice { background: var(--ice); }
 .notice.ice .n-ico { background: var(--navy); color: #fff; }
 .notice.ice h4 { color: var(--navy); }
@@ -1271,7 +1271,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
 .progress-bar {
     position: fixed; top: 0; left: 0;
     height: 3px; width: 0;
-    background: linear-gradient(90deg, var(--gold), #e9d5a4);
+    background: linear-gradient(90deg, var(--gold), #d5dde8);
     z-index: 300; pointer-events: none;
 }
 
@@ -1292,7 +1292,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
 .scanbeam {
     position: absolute; left: 0; right: 0; top: 0; height: 150px;
     z-index: 1; pointer-events: none; opacity: 0;
-    background: linear-gradient(180deg, transparent 0%, rgba(194,160,92,.07) 38%, rgba(255,255,255,.13) 50%, rgba(194,160,92,.07) 62%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(140,160,182,.07) 38%, rgba(255,255,255,.13) 50%, rgba(140,160,182,.07) 62%, transparent 100%);
     animation: beam 10s ease-in-out infinite;
 }
 @keyframes beam {
@@ -1378,7 +1378,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
     position: absolute;
     inset: -4px;
     border-radius: 50%;
-    background: conic-gradient(from var(--ga), transparent 0 64%, rgba(194,160,92,.95) 82%, transparent 100%);
+    background: conic-gradient(from var(--ga), transparent 0 64%, rgba(140,160,182,.95) 82%, transparent 100%);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.5px));
     animation: spinGa 3.8s linear infinite;
@@ -1393,7 +1393,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
 .aur i:nth-child(1) {
     width: 46vw; height: 46vw; min-width: 380px; min-height: 380px;
     left: -10%; top: -32%;
-    background: radial-gradient(circle at 38% 38%, rgba(194,160,92,.30), transparent 62%);
+    background: radial-gradient(circle at 38% 38%, rgba(140,160,182,.30), transparent 62%);
     animation: aurA 21s ease-in-out infinite alternate;
 }
 .aur i:nth-child(2) {
@@ -1416,7 +1416,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
 
 /* --- animated gradient text --- */
 .hero h1 strong, .footer-cta h2 strong, .page-hero h1 strong {
-    background: linear-gradient(90deg, #c2a05c 0%, #f0e2bd 25%, #c2a05c 50%, #a8874a 75%, #c2a05c 100%);
+    background: linear-gradient(90deg, #8ca0b6 0%, #dfe6ee 25%, #8ca0b6 50%, #66788f 75%, #8ca0b6 100%);
     background-size: 200% 100%;
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
@@ -1431,12 +1431,12 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
 
 /* --- flowing gold buttons --- */
 .btn-gold {
-    background-image: linear-gradient(90deg, #b59351 0%, #c2a05c 25%, #e6cf97 50%, #c2a05c 75%, #b59351 100%);
+    background-image: linear-gradient(90deg, #7e8fa3 0%, #8ca0b6 25%, #e3e9f0 50%, #8ca0b6 75%, #7e8fa3 100%);
     background-size: 200% 100%;
     animation: btnFlow 6s linear infinite;
 }
 .btn-gold:hover {
-    background-image: linear-gradient(90deg, #a8874a 0%, #b59351 25%, #d8bf85 50%, #b59351 75%, #a8874a 100%);
+    background-image: linear-gradient(90deg, #66788f 0%, #7e8fa3 25%, #ccd6e1 50%, #7e8fa3 75%, #66788f 100%);
     background-size: 200% 100%;
 }
 @keyframes btnFlow { to { background-position: -200% 0; } }
@@ -1446,7 +1446,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
     position: fixed; left: 0; top: 0;
     width: 260px; height: 260px;
     margin: -130px 0 0 -130px;
-    background: radial-gradient(circle, rgba(194,160,92,.20) 0%, rgba(194,160,92,.07) 38%, transparent 68%);
+    background: radial-gradient(circle, rgba(140,160,182,.20) 0%, rgba(140,160,182,.07) 38%, transparent 68%);
     border-radius: 50%;
     pointer-events: none;
     z-index: 240;
@@ -1461,7 +1461,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
     content: '';
     position: absolute; inset: 0;
     border-radius: inherit;
-    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(194,160,92,.16), transparent 60%);
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(140,160,182,.16), transparent 60%);
     opacity: 0;
     transition: opacity .35s ease;
     pointer-events: none;
@@ -1649,7 +1649,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
     position: absolute;
     width: 280px; height: 280px;
     right: -80px; top: -100px;
-    background: radial-gradient(circle, rgba(194, 160, 92, .34), transparent 66%);
+    background: radial-gradient(circle, rgba(140, 160, 182, .34), transparent 66%);
     filter: blur(26px);
     animation: soonGlow 9s ease-in-out infinite alternate;
     z-index: 0;
@@ -1685,7 +1685,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
     content: '';
     position: absolute; inset: -6px;
     border-radius: 50%;
-    border: 2px solid rgba(194, 160, 92, .5);
+    border: 2px solid rgba(140, 160, 182, .5);
     animation: soonPing 1.8s cubic-bezier(.2, .6, .35, 1) infinite;
 }
 @keyframes soonPing {
@@ -1703,7 +1703,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
 .soon-big em {
     font-style: normal;
     font-weight: 800;
-    background: linear-gradient(90deg, #c2a05c 0%, #f2e5c0 25%, #c2a05c 50%, #a8874a 75%, #c2a05c 100%);
+    background: linear-gradient(90deg, #8ca0b6 0%, #e4eaf1 25%, #8ca0b6 50%, #66788f 75%, #8ca0b6 100%);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -1724,7 +1724,7 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
     stroke-linejoin: round;
     stroke-dasharray: 150 1300;
     animation: ecgRun 3.4s linear infinite;
-    filter: drop-shadow(0 0 7px rgba(194, 160, 92, .8));
+    filter: drop-shadow(0 0 7px rgba(140, 160, 182, .8));
 }
 @keyframes ecgRun {
     from { stroke-dashoffset: 1450; }
@@ -1739,4 +1739,26 @@ form[data-form] .btn:disabled { opacity: .75; cursor: default; }
     .soon::before, .soon::after, .soon-dot::after { animation: none; }
     .soon-big em { animation: none; background-position: 30% 0; }
     .soon-ecg .ecg-pulse { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: .9; }
+}
+
+/* --- lighter home hero carousel --- */
+.hero .hero-bg { filter: brightness(.93) saturate(1.06); }
+
+/* --- silver palette refinements --- */
+.s-navy .kicker { color: #b4c2d2; }
+
+/* ---------- Mobile header fit ---------- */
+@media (max-width: 640px) {
+    .site-header .container { gap: 12px; }
+    .brand { gap: 10px; min-width: 0; }
+    .brand-mark { width: 40px; height: 40px; }
+    .brand-name { font-size: 16px; letter-spacing: .1em; }
+    .brand-tag { font-size: 8.6px; letter-spacing: .1em; }
+    .header-side { gap: 10px; }
+    .header-phone .hp-ico { width: 38px; height: 38px; }
+    .burger { width: 44px; height: 44px; flex-shrink: 0; }
+}
+
+@media (max-width: 340px) {
+    .header-phone { display: none; }
 }
