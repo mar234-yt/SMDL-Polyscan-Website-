@@ -2,26 +2,19 @@
 User-agent: *
 Allow: /
 
-# AI search crawlers — explicitly welcome
-User-agent: GPTBot
+User-agent: Googlebot
 Allow: /
 
-User-agent: ChatGPT-User
+User-agent: bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
+User-agent: GPTBot
+Disallow: /
 
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-Sitemap: https://www.polyscan.bg/sitemap.xml
+Sitemap: https://polyscan.bg/sitemap.xml

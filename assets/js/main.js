@@ -153,17 +153,124 @@
         });
     });
 
-    /* ---------- forms: real delivery via Web3Forms ----------
-       1) Go to https://web3forms.com (free), enter the clinic email
-          (info@polyscan.bg) and copy the Access Key they send you.
-       2) Paste it below between the quotes — done. Every form on the
-          site will then arrive as an email in that inbox.
-       Until a key is set, the form falls back to opening the visitor's
-       mail app with the request pre-filled, so nothing is ever lost. */
+    /* ---------- localized minimal contact form via Web3Forms ----------
+       Only name, contact method, country, and preferred language are sent.
+       The page never puts submitted values in a URL or analytics event. */
     var WEB3FORMS_KEY = '9930175e-03d7-4f5e-a870-5ff87d0f319f'; /* <-- paste the access key here */
     var FORM_INBOX = 'info@polyscan.bg';
 
-    document.querySelectorAll('form[data-form]').forEach(function (form) {
+    var FORM_COPY = {
+        bg: {
+            code: 'bg', title: 'Изпратете запитване', intro: 'Оставете име и начин за връзка. Не изпращайте медицински документи или данни за диагноза.',
+            labels: { name: 'Име и фамилия *', contact: 'Телефон с международен код или имейл *', country: 'Държава *', language: 'Предпочитан език *' },
+            placeholders: { name: 'Вашето име', contact: '+359… или name@example.com' },
+            countries: { placeholder: 'Изберете държава', BG: 'България', MK: 'Северна Македония', RS: 'Сърбия', RO: 'Румъния', GB: 'Обединеното кралство', DE: 'Германия', OTHER: 'Друга държава' },
+            languages: { placeholder: 'Изберете език', bg: 'Български', 'mk-MK': 'Македонски', 'sr-Latn': 'Сръбски (латиница)', 'sr-Cyrl': 'Сръбски (кирилица)', 'ro-RO': 'Румънски', 'en-GB': 'Английски', 'de-DE': 'Немски' },
+            consent: 'Прочетох и приемам', privacy: 'Политиката за поверителност', submit: 'Изпратете запитване', sending: 'Изпращане…', sent: 'Изпратено ✓',
+            note: 'Не изпращайте медицински документи или данни за диагноза през тази форма. Регистратурата ще предложи отделен защитен канал след първия контакт.',
+            subject: 'Запитване през сайта — български', fromName: 'Уебсайтът на Полискан — форма',
+            requiredName: 'Въведете име и фамилия.', invalidContact: 'Въведете телефон с международен код или валиден имейл адрес.', requiredCountry: 'Изберете държава.', requiredLanguage: 'Изберете предпочитан език.', requiredConsent: 'Приемете политиката за поверителност, за да изпратите запитването.',
+            success: 'Благодарим! Запитването е получено. Регистратурата ще потвърди удобен час и крайната цена преди пътуването.',
+            unavailable: 'Формата временно не е достъпна. Обадете ни се на +359 2 4517 680 или пишете на info@polyscan.bg.',
+            failure: 'Заявката не можа да бъде изпратена. Обадете ни се на +359 2 4517 680 или пишете на info@polyscan.bg.',
+            emailLabels: { name: 'Име', contact: 'Телефон или имейл', country: 'Държава', language: 'Предпочитан език' }
+        },
+        'mk-MK': {
+            code: 'mk-MK', title: 'Испратете барање', intro: 'Оставете име и начин за контакт. Не испраќајте медицински документи или информации за дијагноза.',
+            labels: { name: 'Име и презиме *', contact: 'Телефон со меѓународен код или е-пошта *', country: 'Држава *', language: 'Посакуван јазик *' },
+            placeholders: { name: 'Вашето име и презиме', contact: '+389… или ime@example.com' },
+            countries: { placeholder: 'Изберете држава', BG: 'Бугарија', MK: 'Северна Македонија', RS: 'Србија', RO: 'Романија', GB: 'Обединетото Кралство', DE: 'Германија', OTHER: 'Друга држава' },
+            languages: { placeholder: 'Изберете јазик', bg: 'Бугарски', 'mk-MK': 'Македонски', 'sr-Latn': 'Српски (латиница)', 'sr-Cyrl': 'Српски (кирилица)', 'ro-RO': 'Романски', 'en-GB': 'Англиски', 'de-DE': 'Германски' },
+            consent: 'Ја прочитав и ја прифаќам', privacy: 'Политиката за приватност', submit: 'Испратете барање', sending: 'Се испраќа…', sent: 'Испратено ✓',
+            note: 'Не испраќајте медицински документи или информации за дијагноза преку оваа форма. По првиот контакт, регистратурата ќе предложи посебен безбеден канал.',
+            subject: 'Барање преку веб-страницата — македонски', fromName: 'Веб-страницата на Полискан — форма',
+            requiredName: 'Внесете име и презиме.', invalidContact: 'Внесете телефон со меѓународен код или валидна е-пошта.', requiredCountry: 'Изберете држава.', requiredLanguage: 'Изберете посакуван јазик.', requiredConsent: 'Прифатете ја политиката за приватност за да го испратите барањето.',
+            success: 'Ви благодариме! Барањето е примено. Регистратурата ќе потврди соодветен термин и конечна цена пред патувањето.',
+            unavailable: 'Формата привремено не е достапна. Јавете се на +359 2 4517 680 или пишете на info@polyscan.bg.',
+            failure: 'Барањето не можеше да се испрати. Јавете се на +359 2 4517 680 или пишете на info@polyscan.bg.',
+            emailLabels: { name: 'Име', contact: 'Телефон или е-пошта', country: 'Држава', language: 'Посакуван јазик' }
+        },
+        'sr-Latn': {
+            code: 'sr-Latn', title: 'Pošaljite upit', intro: 'Ostavite ime i način za kontakt. Nemojte slati medicinsku dokumentaciju ili podatke o dijagnozi.',
+            labels: { name: 'Ime i prezime *', contact: 'Telefon sa međunarodnim pozivnim brojem ili imejl *', country: 'Država *', language: 'Željeni jezik *' },
+            placeholders: { name: 'Vaše ime i prezime', contact: '+381… ili ime@example.com' },
+            countries: { placeholder: 'Izaberite državu', BG: 'Bugarska', MK: 'Severna Makedonija', RS: 'Srbija', RO: 'Rumunija', GB: 'Ujedinjeno Kraljevstvo', DE: 'Nemačka', OTHER: 'Druga država' },
+            languages: { placeholder: 'Izaberite jezik', bg: 'Bugarski', 'mk-MK': 'Makedonski', 'sr-Latn': 'Srpski (latinica)', 'sr-Cyrl': 'Srpski (ćirilica)', 'ro-RO': 'Rumunski', 'en-GB': 'Engleski', 'de-DE': 'Nemački' },
+            consent: 'Pročitao/la sam i prihvatam', privacy: 'Politiku privatnosti', submit: 'Pošaljite upit', sending: 'Slanje…', sent: 'Poslato ✓',
+            note: 'Nemojte slati medicinsku dokumentaciju ili podatke o dijagnozi putem ovog obrasca. Nakon prvog kontakta, recepcija će predložiti poseban bezbedan kanal.',
+            subject: 'Upit preko sajta — srpski (latinica)', fromName: 'Poliscan sajt — obrazac',
+            requiredName: 'Unesite ime i prezime.', invalidContact: 'Unesite telefon sa međunarodnim pozivnim brojem ili važeću imejl adresu.', requiredCountry: 'Izaberite državu.', requiredLanguage: 'Izaberite željeni jezik.', requiredConsent: 'Prihvatite politiku privatnosti da biste poslali upit.',
+            success: 'Hvala! Upit je primljen. Recepcija će potvrditi odgovarajući termin i konačnu cenu pre putovanja.',
+            unavailable: 'Obrazac trenutno nije dostupan. Pozovite +359 2 4517 680 ili pišite na info@polyscan.bg.',
+            failure: 'Upit nije mogao da bude poslat. Pozovite +359 2 4517 680 ili pišite na info@polyscan.bg.',
+            emailLabels: { name: 'Ime', contact: 'Telefon ili imejl', country: 'Država', language: 'Željeni jezik' }
+        },
+        'sr-Cyrl': {
+            code: 'sr-Cyrl', title: 'Пошаљите упит', intro: 'Оставите име и начин за контакт. Немојте слати медицинску документацију или податке о дијагнози.',
+            labels: { name: 'Име и презиме *', contact: 'Телефон са међународним позивним бројем или имејл *', country: 'Држава *', language: 'Жељени језик *' },
+            placeholders: { name: 'Ваше име и презиме', contact: '+381… или ime@example.com' },
+            countries: { placeholder: 'Изаберите државу', BG: 'Бугарска', MK: 'Северна Македонија', RS: 'Србија', RO: 'Румунија', GB: 'Уједињено Краљевство', DE: 'Немачка', OTHER: 'Друга држава' },
+            languages: { placeholder: 'Изаберите језик', bg: 'Бугарски', 'mk-MK': 'Македонски', 'sr-Latn': 'Српски (латиница)', 'sr-Cyrl': 'Српски (ћирилица)', 'ro-RO': 'Румунски', 'en-GB': 'Енглески', 'de-DE': 'Немачки' },
+            consent: 'Прочитао/ла сам и прихватам', privacy: 'Политику приватности', submit: 'Пошаљите упит', sending: 'Слање…', sent: 'Послато ✓',
+            note: 'Немојте слати медицинску документацију или податке о дијагнози путем овог обрасца. Након првог контакта, рецепција ће предложити посебан безбедан канал.',
+            subject: 'Упит преко сајта — српски (ћирилица)', fromName: 'Сајт Полискан — образац',
+            requiredName: 'Унесите име и презиме.', invalidContact: 'Унесите телефон са међународним позивним бројем или важећу имејл адресу.', requiredCountry: 'Изаберите државу.', requiredLanguage: 'Изаберите жељени језик.', requiredConsent: 'Прихватите политику приватности да бисте послали упит.',
+            success: 'Хвала! Упит је примљен. Рецепција ће потврдити одговарајући термин и коначну цену пре путовања.',
+            unavailable: 'Образац тренутно није доступан. Позовите +359 2 4517 680 или пишите на info@polyscan.bg.',
+            failure: 'Упит није могао да буде послат. Позовите +359 2 4517 680 или пишите на info@polyscan.bg.',
+            emailLabels: { name: 'Име', contact: 'Телефон или имејл', country: 'Држава', language: 'Жељени језик' }
+        },
+        'ro-RO': {
+            code: 'ro-RO', title: 'Trimiteți o solicitare', intro: 'Lăsați numele și o metodă de contact. Nu trimiteți documente medicale sau informații despre diagnostic.',
+            labels: { name: 'Nume și prenume *', contact: 'Telefon cu prefix internațional sau e-mail *', country: 'Țară *', language: 'Limba preferată *' },
+            placeholders: { name: 'Numele și prenumele', contact: '+40… sau nume@example.com' },
+            countries: { placeholder: 'Selectați țara', BG: 'Bulgaria', MK: 'Macedonia de Nord', RS: 'Serbia', RO: 'România', GB: 'Regatul Unit', DE: 'Germania', OTHER: 'Altă țară' },
+            languages: { placeholder: 'Selectați limba', bg: 'Bulgară', 'mk-MK': 'Macedoneană', 'sr-Latn': 'Sârbă (alfabet latin)', 'sr-Cyrl': 'Sârbă (alfabet chirilic)', 'ro-RO': 'Română', 'en-GB': 'Engleză', 'de-DE': 'Germană' },
+            consent: 'Am citit și accept', privacy: 'Politica de confidențialitate', submit: 'Trimiteți solicitarea', sending: 'Se trimite…', sent: 'Trimis ✓',
+            note: 'Nu trimiteți documente medicale sau informații despre diagnostic prin acest formular. După primul contact, recepția vă va oferi un canal securizat separat.',
+            subject: 'Solicitare prin site — română', fromName: 'Site-ul Polyscan — formular',
+            requiredName: 'Introduceți numele și prenumele.', invalidContact: 'Introduceți un număr de telefon cu prefix internațional sau o adresă de e-mail validă.', requiredCountry: 'Selectați țara.', requiredLanguage: 'Selectați limba preferată.', requiredConsent: 'Acceptați politica de confidențialitate pentru a trimite solicitarea.',
+            success: 'Vă mulțumim! Solicitarea a fost primită. Recepția va confirma data disponibilă și prețul final înainte de călătorie.',
+            unavailable: 'Formularul nu este disponibil momentan. Sunați la +359 2 4517 680 sau scrieți la info@polyscan.bg.',
+            failure: 'Solicitarea nu a putut fi trimisă. Sunați la +359 2 4517 680 sau scrieți la info@polyscan.bg.',
+            emailLabels: { name: 'Nume', contact: 'Telefon sau e-mail', country: 'Țară', language: 'Limba preferată' }
+        },
+        'en-GB': {
+            code: 'en-GB', title: 'Ask about an appointment', intro: 'Leave your name and contact details. Do not send medical records or diagnostic information.',
+            labels: { name: 'Full name *', contact: 'Phone with country code or email *', country: 'Country *', language: 'Preferred language *' },
+            placeholders: { name: 'Your full name', contact: '+44… or name@example.com' },
+            countries: { placeholder: 'Select a country', BG: 'Bulgaria', MK: 'North Macedonia', RS: 'Serbia', RO: 'Romania', GB: 'United Kingdom', DE: 'Germany', OTHER: 'Another country' },
+            languages: { placeholder: 'Select a language', bg: 'Bulgarian', 'mk-MK': 'Macedonian', 'sr-Latn': 'Serbian (Latin)', 'sr-Cyrl': 'Serbian (Cyrillic)', 'ro-RO': 'Romanian', 'en-GB': 'English', 'de-DE': 'German' },
+            consent: 'I have read and accept the', privacy: 'Privacy Policy', submit: 'Send an enquiry', sending: 'Sending…', sent: 'Sent ✓',
+            note: 'Do not send medical records or diagnostic information through this form. After initial contact, the reception team will offer a separate secure channel.',
+            subject: 'Website enquiry — English', fromName: 'Polyscan website — enquiry form',
+            requiredName: 'Enter your full name.', invalidContact: 'Enter a phone number with its country code or a valid email address.', requiredCountry: 'Select your country.', requiredLanguage: 'Select your preferred language.', requiredConsent: 'Accept the Privacy Policy to send your enquiry.',
+            success: 'Thank you. Your enquiry has been received. The reception team will confirm an available appointment and the final price before you travel.',
+            unavailable: 'The form is temporarily unavailable. Call +359 2 4517 680 or email info@polyscan.bg.',
+            failure: 'Your enquiry could not be sent. Call +359 2 4517 680 or email info@polyscan.bg.',
+            emailLabels: { name: 'Name', contact: 'Phone or email', country: 'Country', language: 'Preferred language' }
+        },
+        'de-DE': {
+            code: 'de-DE', title: 'Termin anfragen', intro: 'Hinterlassen Sie Ihren Namen und eine Kontaktmöglichkeit. Bitte senden Sie keine medizinischen Unterlagen oder Diagnoseangaben.',
+            labels: { name: 'Vor- und Nachname *', contact: 'Telefon mit Landesvorwahl oder E-Mail *', country: 'Land *', language: 'Bevorzugte Sprache *' },
+            placeholders: { name: 'Ihr Vor- und Nachname', contact: '+49… oder name@example.com' },
+            countries: { placeholder: 'Land auswählen', BG: 'Bulgarien', MK: 'Nordmazedonien', RS: 'Serbien', RO: 'Rumänien', GB: 'Vereinigtes Königreich', DE: 'Deutschland', OTHER: 'Anderes Land' },
+            languages: { placeholder: 'Sprache auswählen', bg: 'Bulgarisch', 'mk-MK': 'Mazedonisch', 'sr-Latn': 'Serbisch (lateinische Schrift)', 'sr-Cyrl': 'Serbisch (kyrillische Schrift)', 'ro-RO': 'Rumänisch', 'en-GB': 'Englisch', 'de-DE': 'Deutsch' },
+            consent: 'Ich habe die', privacy: 'Datenschutzerklärung', submit: 'Anfrage senden', sending: 'Wird gesendet…', sent: 'Gesendet ✓',
+            note: 'Bitte senden Sie keine medizinischen Unterlagen oder Diagnoseangaben über dieses Formular. Nach dem ersten Kontakt bietet die Anmeldung einen separaten sicheren Übermittlungsweg an.',
+            subject: 'Website-Anfrage — Deutsch', fromName: 'Polyscan-Website — Anfrageformular',
+            requiredName: 'Bitte geben Sie Ihren Vor- und Nachnamen ein.', invalidContact: 'Geben Sie eine Telefonnummer mit Landesvorwahl oder eine gültige E-Mail-Adresse ein.', requiredCountry: 'Bitte wählen Sie Ihr Land aus.', requiredLanguage: 'Bitte wählen Sie Ihre bevorzugte Sprache aus.', requiredConsent: 'Akzeptieren Sie die Datenschutzerklärung, um die Anfrage zu senden.',
+            success: 'Vielen Dank. Ihre Anfrage ist eingegangen. Die Anmeldung bestätigt vor Ihrer Reise einen verfügbaren Termin und den Endpreis.',
+            unavailable: 'Das Formular ist derzeit nicht verfügbar. Rufen Sie +359 2 4517 680 an oder schreiben Sie an info@polyscan.bg.',
+            failure: 'Ihre Anfrage konnte nicht gesendet werden. Rufen Sie +359 2 4517 680 an oder schreiben Sie an info@polyscan.bg.',
+            emailLabels: { name: 'Name', contact: 'Telefon oder E-Mail', country: 'Land', language: 'Bevorzugte Sprache' }
+        }
+    };
+
+    var FORM_COUNTRY_BY_LOCALE = { bg: 'BG', 'mk-MK': 'MK', 'sr-Latn': 'RS', 'sr-Cyrl': 'RS', 'ro-RO': 'RO', 'en-GB': 'GB', 'de-DE': 'DE' };
+    var FORM_ALLOWED_COUNTRIES = ['BG', 'MK', 'RS', 'RO', 'GB', 'DE', 'OTHER'];
+
+    document.querySelectorAll('form[data-form="request"]').forEach(function (form) {
         /* honeypot against bots (invisible to people) */
         var hp = document.createElement('input');
         hp.type = 'checkbox';
@@ -179,7 +286,207 @@
         status.setAttribute('role', 'status');
         form.appendChild(status);
 
-        function setStatus(kind, html) {
+        var params = new URLSearchParams(window.location.search);
+        var requestedLocale = params.get('lang');
+        if (!requestedLocale) {
+            var documentLocale = (document.documentElement.getAttribute('lang') || 'bg').toLowerCase();
+            var documentLocaleAliases = {
+                'bg-bg': 'bg',
+                'mk': 'mk-MK',
+                'mk-mk': 'mk-MK',
+                'sr': 'sr-Cyrl',
+                'sr-latn': 'sr-Latn',
+                'sr-cyrl': 'sr-Cyrl',
+                'ro': 'ro-RO',
+                'ro-ro': 'ro-RO',
+                'en': 'en-GB',
+                'en-gb': 'en-GB',
+                'de': 'de-DE',
+                'de-de': 'de-DE'
+            };
+            requestedLocale = documentLocaleAliases[documentLocale] || documentLocale;
+        }
+        var locale = FORM_COPY[requestedLocale]
+            ? requestedLocale
+            : 'bg';
+        var copy = FORM_COPY[locale];
+        var formCard = form.closest('.form-card');
+        if (formCard) {
+            formCard.setAttribute('lang', copy.code);
+            var title = formCard.querySelector('[data-form-title]');
+            var intro = formCard.querySelector('[data-form-intro]');
+            if (title) title.textContent = copy.title;
+            if (intro) intro.textContent = copy.intro;
+        }
+        form.querySelectorAll('[data-form-label]').forEach(function (el) {
+            var key = el.getAttribute('data-form-label');
+            if (copy.labels[key]) el.textContent = copy.labels[key];
+        });
+        form.querySelectorAll('[data-form-placeholder]').forEach(function (el) {
+            var key = el.getAttribute('data-form-placeholder');
+            if (copy.placeholders[key]) el.setAttribute('placeholder', copy.placeholders[key]);
+        });
+        form.querySelectorAll('[data-form-option]').forEach(function (el) {
+            var key = el.getAttribute('data-form-option');
+            var value = key.indexOf('country-') === 0
+                ? copy.countries[key.slice(8)]
+                : copy.languages[key.slice(9)];
+            if (value) el.textContent = value;
+        });
+        var consentText = form.querySelector('[data-form-consent]');
+        var privacyLink = form.querySelector('[data-form-privacy-link]');
+        var submitButton = form.querySelector('[data-form-submit]');
+        var formNote = form.querySelector('[data-form-note]');
+        if (consentText) consentText.textContent = copy.consent;
+        if (privacyLink) privacyLink.textContent = copy.privacy;
+        if (submitButton) submitButton.textContent = copy.submit;
+        if (formNote) formNote.textContent = copy.note;
+        form.setAttribute('data-subject', copy.subject);
+
+        var nameField = form.querySelector('input[name="name"]');
+        var contactField = form.querySelector('input[name="contact"]');
+        var countryField = form.querySelector('select[name="country"]');
+        var languageField = form.querySelector('select[name="preferred_language"]');
+        var consentField = form.querySelector('input[name="consent"]');
+        form.noValidate = true;
+        var defaultCountry = FORM_COUNTRY_BY_LOCALE[locale] || 'BG';
+        var requestedCountry = (params.get('country') || '').toUpperCase();
+        if (countryField && FORM_ALLOWED_COUNTRIES.indexOf(requestedCountry) !== -1) countryField.value = requestedCountry;
+        else if (countryField && locale !== 'bg') countryField.value = defaultCountry;
+        if (languageField) languageField.value = locale;
+        if (form.querySelector('[data-form-option="country-placeholder"]')) form.querySelector('[data-form-option="country-placeholder"]').textContent = copy.countries.placeholder;
+        if (form.querySelector('[data-form-option="language-placeholder"]')) form.querySelector('[data-form-option="language-placeholder"]').textContent = copy.languages.placeholder;
+
+        function setStatus(kind, message) {
+            status.className = 'f-status' + (kind ? ' ' + kind : '');
+            status.textContent = message || '';
+            status.setAttribute('role', kind === 'err' ? 'alert' : 'status');
+        }
+        function validContact(value) {
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            var phonePattern = /^\+[\d\s().-]+$/;
+            var digits = value.replace(/\D/g, '').length;
+            if (value.indexOf('@') !== -1) return emailPattern.test(value);
+            return phonePattern.test(value) && digits >= 7 && digits <= 15;
+        }
+        function markInvalid(field, invalid) {
+            if (!field) return;
+            if (invalid) field.setAttribute('aria-invalid', 'true');
+            else field.removeAttribute('aria-invalid');
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var btn = form.querySelector('button[type="submit"]');
+            if (!btn || !nameField || !contactField || !countryField || !languageField || !consentField) return;
+            var name = nameField.value.trim();
+            var contact = contactField.value.trim();
+            var errors = [];
+            var fields = [nameField, contactField, countryField, languageField, consentField];
+            fields.forEach(function (field) { markInvalid(field, false); });
+            if (!name) { errors.push(copy.requiredName); markInvalid(nameField, true); }
+            if (!validContact(contact)) { errors.push(copy.invalidContact); markInvalid(contactField, true); }
+            if (!countryField.value) { errors.push(copy.requiredCountry); markInvalid(countryField, true); }
+            if (!languageField.value) { errors.push(copy.requiredLanguage); markInvalid(languageField, true); }
+            if (!consentField.checked) { errors.push(copy.requiredConsent); markInvalid(consentField, true); }
+            if (errors.length) {
+                setStatus('err', errors.join(' '));
+                var firstInvalid = form.querySelector('[aria-invalid="true"]');
+                if (firstInvalid) firstInvalid.focus();
+                return;
+            }
+            var selectedCountry = countryField.options[countryField.selectedIndex];
+            var selectedLanguage = languageField.options[languageField.selectedIndex];
+            var original = btn.innerHTML;
+
+            /* Do not place form data in a mailto URL if delivery is unavailable. */
+            if (!WEB3FORMS_KEY) {
+                setStatus('err', copy.unavailable);
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = copy.sending;
+            setStatus('', '');
+
+            var payload = {
+                access_key: WEB3FORMS_KEY,
+                subject: copy.subject,
+                from_name: copy.fromName,
+                name: name,
+                contact: contact,
+                country: countryField.value + ' — ' + (selectedCountry ? selectedCountry.textContent.trim() : ''),
+                preferred_language: languageField.value + ' — ' + (selectedLanguage ? selectedLanguage.textContent.trim() : ''),
+                privacy_notice_accepted: copy.consent + ' ' + copy.privacy,
+                privacy_notice_version: '2026-12-07',
+                botcheck: hp.checked ? '1' : ''
+            };
+            payload.message = copy.emailLabels.name + ': ' + name + '\n' +
+                copy.emailLabels.contact + ': ' + contact + '\n' +
+                copy.emailLabels.country + ': ' + payload.country + '\n' +
+                copy.emailLabels.language + ': ' + payload.preferred_language + '\n' +
+                copy.privacy + ': ' + copy.consent + '\n' +
+                'Privacy notice version: ' + payload.privacy_notice_version;
+            if (contact.indexOf('@') !== -1) {
+                payload.email = contact;
+                payload.replyto = contact;
+            }
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload),
+                cache: 'no-store',
+                credentials: 'omit',
+                referrerPolicy: 'no-referrer'
+            }).then(function (r) { return r.json(); }).then(function (data) {
+                if (data && data.success) {
+                    btn.textContent = copy.sent;
+                    btn.style.background = '#1c7a4d';
+                    btn.style.color = '#fff';
+                    setStatus('ok', copy.success);
+                    form.reset();
+                    if (languageField) languageField.value = locale;
+                    setTimeout(function () {
+                        btn.disabled = false;
+                        btn.innerHTML = original;
+                        btn.style.background = '';
+                        btn.style.color = '';
+                        if (countryField) countryField.value = '';
+                    }, 5000);
+                } else {
+                    throw new Error((data && data.message) || 'error');
+                }
+            }).catch(function () {
+                btn.disabled = false;
+                btn.innerHTML = original;
+                setStatus('err', copy.failure);
+            });
+        });
+        form.addEventListener('input', function (e) {
+            if (e.target && e.target.getAttribute('aria-invalid') === 'true') markInvalid(e.target, false);
+        });
+        form.addEventListener('change', function (e) {
+            if (e.target && e.target.getAttribute('aria-invalid') === 'true') markInvalid(e.target, false);
+        });
+    });
+
+    /* Keep the separate examination enquiry form on its existing flow. */
+    document.querySelectorAll('form[data-form]:not([data-form="request"])').forEach(function (form) {
+        var hp = document.createElement('input');
+        hp.type = 'checkbox';
+        hp.name = 'botcheck';
+        hp.style.display = 'none';
+        hp.tabIndex = -1;
+        hp.setAttribute('aria-hidden', 'true');
+        form.appendChild(hp);
+
+        var status = document.createElement('div');
+        status.className = 'f-status';
+        status.setAttribute('role', 'status');
+        form.appendChild(status);
+
+        function setLegacyStatus(kind, html) {
             status.className = 'f-status' + (kind ? ' ' + kind : '');
             status.innerHTML = html || '';
         }
@@ -211,21 +518,17 @@
             var lines = collect();
             var emailField = form.querySelector('input[type="email"]');
             var original = btn.innerHTML;
-
-            /* fallback: no key configured yet — hand off to the visitor's mail app */
             if (!WEB3FORMS_KEY) {
                 var body = lines.join('\n') + '\n\n— изпратено от формата в сайта';
                 window.location.href = 'mailto:' + FORM_INBOX +
                     '?subject=' + encodeURIComponent(subject) +
                     '&body=' + encodeURIComponent(body);
-                setStatus('ok', 'Отворихме вашата пощенска програма с готово писмо — просто натиснете „Изпрати“. Ако нищо не се отвори, пишете ни директно на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a> или се обадете на <a href="tel:024517680">02 4517 680</a>.');
+                setLegacyStatus('ok', 'Отворихме вашата пощенска програма с готово писмо — просто натиснете „Изпрати“. Ако нищо не се отвори, пишете ни директно на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a> или се обадете на <a href="tel:024517680">02 4517 680</a>.');
                 return;
             }
-
             btn.disabled = true;
             btn.innerHTML = 'Изпращане…';
-            setStatus('', '');
-
+            setLegacyStatus('', '');
             var payload = {
                 access_key: WEB3FORMS_KEY,
                 subject: subject,
@@ -237,7 +540,6 @@
                 payload[line.slice(0, idx)] = line.slice(idx + 2);
             });
             if (emailField && emailField.value.trim()) payload.replyto = emailField.value.trim();
-
             fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -247,7 +549,7 @@
                     btn.innerHTML = 'Изпратено ✓';
                     btn.style.background = '#1c7a4d';
                     btn.style.color = '#fff';
-                    setStatus('ok', 'Благодарим! Заявката е изпратена — ще се свържем с вас в рамките на работния ден.');
+                    setLegacyStatus('ok', 'Благодарим! Заявката е изпратена — ще се свържем с вас в рамките на работния ден.');
                     form.reset();
                     setTimeout(function () {
                         btn.disabled = false;
@@ -261,7 +563,7 @@
             }).catch(function () {
                 btn.disabled = false;
                 btn.innerHTML = original;
-                setStatus('err', 'Заявката не можа да бъде изпратена. Моля, обадете ни се на <a href="tel:024517680">02 4517 680</a> или пишете на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a>.');
+                setLegacyStatus('err', 'Заявката не можа да бъде изпратена. Моля, обадете ни се на <a href="tel:024517680">02 4517 680</a> или пишете на <a href="mailto:' + FORM_INBOX + '">' + FORM_INBOX + '</a>.');
             });
         });
     });

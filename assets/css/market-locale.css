@@ -1,0 +1,59 @@
+.market-locale-banner {
+    position: relative;
+    z-index: 205;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 18px;
+    flex-wrap: wrap;
+    padding: 100px 20px 14px;
+    background: #151f4b;
+    color: #fff;
+    font: 500 14px/1.5 'Manrope', -apple-system, 'Segoe UI', sans-serif;
+}
+
+.market-locale-banner p {
+    margin: 0;
+    max-width: 720px;
+}
+
+.market-locale-action,
+.market-locale-dismiss {
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 8px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.market-locale-action {
+    background: #fff;
+    color: #151f4b;
+    font-weight: 700;
+}
+
+.market-locale-dismiss {
+    background: transparent;
+    color: #fff;
+}
+
+.market-locale-action:focus-visible,
+.market-locale-dismiss:focus-visible {
+    outline: 3px solid #f1c96b;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .market-locale-banner {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 100px 16px 14px;
+    }
+
+    .market-locale-action,
+    .market-locale-dismiss {
+        text-align: center;
+    }
+}
